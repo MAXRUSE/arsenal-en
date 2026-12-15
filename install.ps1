@@ -1,0 +1,145 @@
+# Arsenal: installs the best Claude Code plugins in one command (Windows PowerShell).
+# Every plugin is installed from its author's repository. Arsenal hosts no copy of any of them.
+#
+# Usage:
+#   irm https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.ps1 | iex
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.ps1))) all
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.ps1))) other-ai cursor codex
+#
+# Packs: essentials, site, pro, services, all (default: essentials + site)
+
+param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Packs)
+
+$ArsenalRepo  = 'max656128-star/arsenal-en'
+$BlindageRepo = 'max656128-star/blindage-en'
+
+# pack|plugin@marketplace|marketplace repository
+$Plugins = @"
+essentials|superpowers@claude-plugins-official|anthropics/claude-plugins-official
+essentials|frontend-design@claude-plugins-official|anthropics/claude-plugins-official
+essentials|feature-dev@claude-plugins-official|anthropics/claude-plugins-official
+essentials|code-review@claude-plugins-official|anthropics/claude-plugins-official
+essentials|commit-commands@claude-plugins-official|anthropics/claude-plugins-official
+essentials|security-guidance@claude-plugins-official|anthropics/claude-plugins-official
+essentials|code-simplifier@claude-plugins-official|anthropics/claude-plugins-official
+essentials|claude-md-management@claude-plugins-official|anthropics/claude-plugins-official
+essentials|claude-code-setup@claude-plugins-official|anthropics/claude-plugins-official
+essentials|skill-creator@claude-plugins-official|anthropics/claude-plugins-official
+essentials|context7@claude-plugins-official|anthropics/claude-plugins-official
+essentials|blindage@blindage-en|$BlindageRepo
+essentials|arsenal@arsenal-en|$ArsenalRepo
+site|ui-ux-pro-max@ui-ux-pro-max-skill|nextlevelbuilder/ui-ux-pro-max-skill
+site|taste-skill@taste-skill|Leonxlnx/taste-skill
+site|impeccable@impeccable|pbakaus/impeccable
+site|emil@emilkowalski|emilkowalski/skills
+site|playwright@claude-plugins-official|anthropics/claude-plugins-official
+site|chrome-devtools-mcp@claude-plugins-official|anthropics/claude-plugins-official
+site|cloudflare@claude-plugins-official|anthropics/claude-plugins-official
+site|stripe@claude-plugins-official|anthropics/claude-plugins-official
+pro|pr-review-toolkit@claude-plugins-official|anthropics/claude-plugins-official
+pro|hookify@claude-plugins-official|anthropics/claude-plugins-official
+pro|mattpocock-skills@claude-plugins-official|anthropics/claude-plugins-official
+pro|claude-security@claude-plugins-official|anthropics/claude-plugins-official
+pro|document-skills@anthropic-agent-skills|anthropics/skills
+services|github@claude-plugins-official|anthropics/claude-plugins-official
+services|supabase@claude-plugins-official|anthropics/claude-plugins-official
+services|vercel@claude-plugins-official|anthropics/claude-plugins-official
+services|figma@claude-plugins-official|anthropics/claude-plugins-official
+services|sentry@claude-plugins-official|anthropics/claude-plugins-official
+"@
+
+# Skills installed with "npx skills" for other AIs (Cursor, Codex, Copilot, Gemini...)
+# repository|skills (space-separated, '*' = all)
+$OtherAiSkills = @"
+anthropics/skills|frontend-design
+vercel-labs/agent-skills|web-design-guidelines react-best-practices
+Leonxlnx/taste-skill|design-taste-frontend
+emilkowalski/skills|*
+$BlindageRepo|blindage
+"@
+
+function Write-Ok($t)  { Write-Host "  [OK] $t" -ForegroundColor Green }
+function Write-Bad($t) { Write-Host "  [X]  $t" -ForegroundColor Red }
+
+function Install-Arsenal {
+  param([string[]]$Packs)
+
+  if (-not $Packs -or $Packs.Count -eq 0) { $Packs = @('essentials', 'site') }
+
+  if ($Packs[0] -eq 'other-ai') {
+    $agents = @($Packs | Select-Object -Skip 1)
+    if ($agents.Count -eq 0) { $agents = @('cursor', 'codex', 'github-copilot', 'gemini-cli') }
+    if (-not (Get-Command npx -ErrorAction SilentlyContinue)) {
+      Write-Host 'Node.js is required for other AIs: install it from https://nodejs.org then run again.'
+      return
+    }
+    Write-Host "Arsenal: installing skills for: $($agents -join ' ')"
+    foreach ($line in ($OtherAiSkills -split "`r?`n")) {
+      if (-not $line.Trim()) { continue }
+      $repo, $skills = $line.Split('|')
+      $cmd = @('-y', 'skills', 'add', $repo, '-g', '-a') + $agents + @('-s') + $skills.Split(' ') + @('-y')
+      & npx @cmd
+      if ($LASTEXITCODE -eq 0) { Write-Ok $repo } else { Write-Bad $repo }
+    }
+    Write-Host 'Done. Restart your AI to load the skills.'
+    return
+  }
+
+  if ($Packs.Count -eq 1 -and $Packs[0] -eq 'all') { $Packs = @('essentials', 'site', 'pro', 'services') }
+
+  foreach ($p in $Packs) {
+    if (@('essentials', 'site', 'pro', 'services') -notcontains $p) {
+      Write-Host "Unknown pack: $p (choices: essentials, site, pro, services, all, other-ai)"
+      return
+    }
+  }
+
+  if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
+    Write-Host "Claude Code is not installed ('claude' command not found)."
+    Write-Host "Install it first: https://code.claude.com/docs"
+    return
+  }
+
+  Write-Host "Arsenal: installing packs: $($Packs -join ' ')"
+  Write-Host ''
+
+  $added = @{}
+  $ok = 0
+  $failed = @()
+
+  foreach ($line in ($Plugins -split "`r?`n")) {
+    if (-not $line.Trim()) { continue }
+    $pack, $plugin, $market = $line.Split('|')
+    if ($Packs -notcontains $pack) { continue }
+
+    if (-not $added.ContainsKey($market)) {
+      & claude plugin marketplace add $market *> $null
+      $added[$market] = $true
+    }
+
+    & claude plugin install $plugin --scope user -y *> $null
+    if ($LASTEXITCODE -ne 0) { & claude plugin install $plugin --scope user *> $null }
+    if ($LASTEXITCODE -eq 0) { Write-Ok $plugin; $ok++ } else { Write-Bad $plugin; $failed += $plugin }
+  }
+
+  if ($Packs -contains 'site') {
+    if (Get-Command npx -ErrorAction SilentlyContinue) {
+      & npx -y skills add vercel-labs/agent-skills -g -a claude-code -s web-design-guidelines react-best-practices -y *> $null
+      if ($LASTEXITCODE -eq 0) { Write-Ok 'web-design-guidelines + react-best-practices (Vercel)'; $ok++ }
+      else { Write-Bad 'web-design-guidelines + react-best-practices (Vercel)'; $failed += 'vercel-labs/agent-skills' }
+    } else {
+      Write-Host '  (Vercel skills skipped: Node.js is not installed)'
+    }
+  }
+
+  Write-Host ''
+  Write-Host "Installed: $ok   Failed: $($failed.Count)"
+  if ($failed.Count -gt 0) {
+    Write-Host "Failed: $($failed -join ' ')"
+    Write-Host 'Retry one by one in Claude Code: /plugin install <name>'
+  }
+  Write-Host 'Done. Restart Claude Code to load the plugins.'
+}
+
+if (-not $Packs -and $args) { $Packs = $args }
+Install-Arsenal -Packs $Packs
