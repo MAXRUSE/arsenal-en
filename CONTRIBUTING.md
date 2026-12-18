@@ -34,7 +34,7 @@ The list lives in **4 places**, to keep identical:
 | `README.md` | pack tables |
 | `skills/arsenal/SKILL.md` | path and install commands |
 
-And the French version: the [arsenal-fr](https://github.com/max656128-star/arsenal-fr) repository. Every change must be made in both repositories.
+And the French version: the [arsenal-fr](https://github.com/MAXRUSE/arsenal-fr) repository. Every change must be made in both repositories.
 
 ## Rules
 

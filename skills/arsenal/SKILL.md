@@ -62,7 +62,7 @@ In Claude Code:
 | Tool | Command |
 |---|---|
 | Official plugins (`superpowers`, `frontend-design`, `feature-dev`, `code-review`, `commit-commands`, `security-guidance`, `code-simplifier`, `claude-md-management`, `claude-code-setup`, `skill-creator`, `context7`, `playwright`, `chrome-devtools-mcp`, `cloudflare`, `stripe`, `pr-review-toolkit`, `hookify`, `mattpocock-skills`, `claude-security`) | `/plugin install <name>@claude-plugins-official` |
-| `blindage` | `/plugin marketplace add max656128-star/blindage-en` then `/plugin install blindage@blindage-en` |
+| `blindage` | `/plugin marketplace add MAXRUSE/blindage-en` then `/plugin install blindage@blindage-en` |
 | `ui-ux-pro-max` | `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` |
 | `taste-skill` | `/plugin marketplace add Leonxlnx/taste-skill` then `/plugin install taste-skill@taste-skill` |
 | `impeccable` | `/plugin marketplace add pbakaus/impeccable` then `/plugin install impeccable@impeccable` |
@@ -78,4 +78,4 @@ In Claude Code:
 | `rea-video` | `/plugin marketplace add JuneYaooo/rea-video` then `/plugin install rea-video@rea-video` |
 | `web-design-guidelines` | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code` (in a terminal) |
 
-Install everything at once: see https://github.com/max656128-star/arsenal-en
+Install everything at once: see https://github.com/MAXRUSE/arsenal-en

@@ -2,16 +2,16 @@
 # Every plugin is installed from its author's repository. Arsenal hosts no copy of any of them.
 #
 # Usage:
-#   irm https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.ps1 | iex
-#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.ps1))) all
-#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.ps1))) other-ai cursor codex
+#   irm https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.ps1 | iex
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.ps1))) all
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.ps1))) other-ai cursor codex
 #
 # Packs: essentials, site, pro, services, all (default: essentials + site)
 
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Packs)
 
-$ArsenalRepo  = 'max656128-star/arsenal-en'
-$BlindageRepo = 'max656128-star/blindage-en'
+$ArsenalRepo  = 'MAXRUSE/arsenal-en'
+$BlindageRepo = 'MAXRUSE/blindage-en'
 
 # pack|plugin@marketplace|marketplace repository
 $Plugins = @"

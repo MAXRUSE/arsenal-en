@@ -6,7 +6,7 @@
 
 Just installed Claude Code? Missing some tools? One command, and you have everything.
 
-**English** · [French version](https://github.com/max656128-star/arsenal-fr)
+**English** · [French version](https://github.com/MAXRUSE/arsenal-fr)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 [![Plugins](https://img.shields.io/badge/plugins-39-blue)](#-what-you-install)
@@ -24,13 +24,13 @@ Just installed Claude Code? Missing some tools? One command, and you have everyt
 **Windows** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.ps1 | iex
 ```
 
 **Mac / Linux** (Terminal):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.sh | bash
 ```
 
 Then **restart Claude Code**. That's it.
@@ -43,7 +43,7 @@ Then **restart Claude Code**. That's it.
 Paste this sentence into Claude Code:
 
 ```text
-Install Arsenal: run the install script from https://github.com/max656128-star/arsenal-en that fits my system, then tell me what was installed.
+Install Arsenal: run the install script from https://github.com/MAXRUSE/arsenal-en that fits my system, then tell me what was installed.
 ```
 
 ---
@@ -75,7 +75,7 @@ Install Arsenal: run the install script from https://github.com/max656128-star/a
 | [`claude-code-setup`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup) | Analyzes your project and suggests the right Claude Code settings | Anthropic |
 | [`skill-creator`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator) | Creates your own skills | Anthropic |
 | [`context7`](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/context7) | Gives Claude up-to-date library docs (no more outdated code) | Upstash |
-| [`blindage`](https://github.com/max656128-star/blindage-en) | Audits, secures and hardens your site, then writes a report | Blindage |
+| [`blindage`](https://github.com/MAXRUSE/blindage-en) | Audits, secures and hardens your site, then writes a report | Blindage |
 | [`i-have-adhd`](https://github.com/ayghri/i-have-adhd) | Claude gives the answer first, in numbered steps, no fluff | ayghri |
 | [`ponytail`](https://github.com/DietrichGebert/ponytail) | Claude writes as little code as possible, without cutting security | Dietrich Gebert |
 | [`floorplan`](https://github.com/haydenschmitty/floorplan) | Draws a map of your app, explained in plain words | Hayden Smith |
@@ -142,13 +142,13 @@ Available packs: `essentials`, `site`, `pro`, `services`, `all`.
 **Windows**:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.ps1))) all
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.ps1))) all
 ```
 
 **Mac / Linux**:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.sh | bash -s -- all
+curl -fsSL https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.sh | bash -s -- all
 ```
 
 Replace `all` with the packs you want, separated by spaces: for example `essentials pro`.
@@ -181,13 +181,13 @@ You need **Node.js** ([nodejs.org](https://nodejs.org)).
 **Windows**:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.ps1))) other-ai cursor codex
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.ps1))) other-ai cursor codex
 ```
 
 **Mac / Linux**:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.sh | bash -s -- other-ai cursor codex
+curl -fsSL https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.sh | bash -s -- other-ai cursor codex
 ```
 
 Replace `cursor codex` with your AIs. Possible names: `cursor`, `codex`, `github-copilot`, `gemini-cli`, `cline`, `zed`… ([full list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)). With no name, Arsenal installs for Cursor, Codex, Copilot and Gemini.
@@ -237,9 +237,9 @@ Know a plugin that deserves its place? Read [CONTRIBUTING.md](CONTRIBUTING.md) a
 **Add the badge to your project:**
 
 ```markdown
-[![Equipped with Arsenal](https://img.shields.io/badge/equipped%20with-Arsenal-d97757)](https://github.com/max656128-star/arsenal-en)
+[![Equipped with Arsenal](https://img.shields.io/badge/equipped%20with-Arsenal-d97757)](https://github.com/MAXRUSE/arsenal-en)
 ```
 
-[![Equipped with Arsenal](https://img.shields.io/badge/equipped%20with-Arsenal-d97757)](https://github.com/max656128-star/arsenal-en)
+[![Equipped with Arsenal](https://img.shields.io/badge/equipped%20with-Arsenal-d97757)](https://github.com/MAXRUSE/arsenal-en)
 
 </div>

@@ -3,16 +3,16 @@
 # Every plugin is installed from its author's repository. Arsenal hosts no copy of any of them.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.sh | bash -s -- all
-#   curl -fsSL https://raw.githubusercontent.com/max656128-star/arsenal-en/main/install.sh | bash -s -- other-ai cursor codex
+#   curl -fsSL https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.sh | bash -s -- all
+#   curl -fsSL https://raw.githubusercontent.com/MAXRUSE/arsenal-en/main/install.sh | bash -s -- other-ai cursor codex
 #
 # Packs: essentials, site, pro, services, all (default: essentials + site)
 
 set -u
 
-ARSENAL_REPO="max656128-star/arsenal-en"
-BLINDAGE_REPO="max656128-star/blindage-en"
+ARSENAL_REPO="MAXRUSE/arsenal-en"
+BLINDAGE_REPO="MAXRUSE/blindage-en"
 
 # pack|plugin@marketplace|marketplace repository
 PLUGINS="
