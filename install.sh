@@ -61,7 +61,7 @@ services|sentry@claude-plugins-official|anthropics/claude-plugins-official
 # repository|skills (space-separated, '*' = all)
 OTHER_AI_SKILLS="
 anthropics/skills|frontend-design
-vercel-labs/agent-skills|web-design-guidelines react-best-practices
+vercel-labs/agent-skills|web-design-guidelines vercel-react-best-practices
 Leonxlnx/taste-skill|design-taste-frontend
 emilkowalski/skills|*
 ayghri/i-have-adhd|i-have-adhd
@@ -113,8 +113,23 @@ for p in $packs; do
   esac
 done
 
-if ! command -v claude >/dev/null 2>&1; then
-  say "Claude Code is not installed ("claude" command not found)."
+# The Claude desktop app ships Claude Code but does not add the "claude" command to PATH:
+# find it and add it, for this script only.
+find_claude() {
+  command -v claude >/dev/null 2>&1 && return 0
+  for exe in "${CLAUDE_CODE_EXECPATH:-}" "$HOME/.local/bin/claude" \
+             "$HOME/Library/Application Support/Claude/claude-code"/*/claude.app/Contents/MacOS/claude \
+             "$HOME/Library/Application Support/Claude/claude-code"/*/claude; do
+    if [ -f "$exe" ] && [ -x "$exe" ]; then
+      PATH="$(dirname "$exe"):$PATH"; export PATH
+      command -v claude >/dev/null 2>&1 && return 0
+    fi
+  done
+  return 1
+}
+
+if ! find_claude; then
+  say "Claude Code is not installed ('claude' command not found)."
   say "Install it first: https://code.claude.com/docs"
   exit 1
 fi
@@ -147,11 +162,15 @@ echo "$PLUGINS" | {
   case " $packs " in
     *" site "*)
       if command -v npx >/dev/null 2>&1; then
-        if npx -y skills add vercel-labs/agent-skills -g -a claude-code -s web-design-guidelines react-best-practices -y </dev/null >/dev/null 2>&1; then
-          good "web-design-guidelines + react-best-practices (Vercel)"; ok=$((ok + 1))
-        else
-          bad "web-design-guidelines + react-best-practices (Vercel)"; failed=$((failed + 1)); failed_list="$failed_list vercel-labs/agent-skills"
-        fi
+        npx -y skills add vercel-labs/agent-skills -g -a claude-code -s web-design-guidelines vercel-react-best-practices -y </dev/null >/dev/null 2>&1
+        # "skills" reports success even when a name does not exist: check the files
+        for s in web-design-guidelines vercel-react-best-practices; do
+          if [ -f "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/$s/SKILL.md" ]; then
+            good "$s (Vercel)"; ok=$((ok + 1))
+          else
+            bad "$s (Vercel)"; failed=$((failed + 1)); failed_list="$failed_list $s"
+          fi
+        done
       else
         say "  (Vercel skills skipped: Node.js is not installed)"
       fi

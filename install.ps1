@@ -60,7 +60,7 @@ services|sentry@claude-plugins-official|anthropics/claude-plugins-official
 # repository|skills (space-separated, '*' = all)
 $OtherAiSkills = @"
 anthropics/skills|frontend-design
-vercel-labs/agent-skills|web-design-guidelines react-best-practices
+vercel-labs/agent-skills|web-design-guidelines vercel-react-best-practices
 Leonxlnx/taste-skill|design-taste-frontend
 emilkowalski/skills|*
 ayghri/i-have-adhd|i-have-adhd
@@ -73,6 +73,23 @@ $BlindageRepo|blindage
 
 function Write-Ok($t)  { Write-Host "  [OK] $t" -ForegroundColor Green }
 function Write-Bad($t) { Write-Host "  [X]  $t" -ForegroundColor Red }
+
+# The Claude desktop app ships Claude Code but does not add the 'claude' command to PATH:
+# find it and add it, for this window only.
+function Find-Claude {
+  if (Get-Command claude -ErrorAction SilentlyContinue) { return $true }
+  $exes = @($env:CLAUDE_CODE_EXECPATH, (Join-Path $HOME '.local\bin\claude.exe'))
+  $exes += Get-Item "$env:LOCALAPPDATA\Claude-Data\*\claude-code", "$env:APPDATA\Claude\claude-code" -ErrorAction SilentlyContinue |
+    ForEach-Object { Get-ChildItem $_.FullName -Filter claude.exe -Recurse -File -ErrorAction SilentlyContinue } |
+    Sort-Object LastWriteTime -Descending | ForEach-Object { $_.FullName }
+  foreach ($exe in $exes) {
+    if ($exe -and (Test-Path $exe)) {
+      $env:PATH = (Split-Path $exe) + ';' + $env:PATH
+      return [bool](Get-Command claude -ErrorAction SilentlyContinue)
+    }
+  }
+  return $false
+}
 
 function Install-Arsenal {
   param([string[]]$Packs)
@@ -107,7 +124,7 @@ function Install-Arsenal {
     }
   }
 
-  if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
+  if (-not (Find-Claude)) {
     Write-Host "Claude Code is not installed ('claude' command not found)."
     Write-Host "Install it first: https://code.claude.com/docs"
     return
@@ -137,9 +154,14 @@ function Install-Arsenal {
 
   if ($Packs -contains 'site') {
     if (Get-Command npx -ErrorAction SilentlyContinue) {
-      & npx -y skills add vercel-labs/agent-skills -g -a claude-code -s web-design-guidelines react-best-practices -y *> $null
-      if ($LASTEXITCODE -eq 0) { Write-Ok 'web-design-guidelines + react-best-practices (Vercel)'; $ok++ }
-      else { Write-Bad 'web-design-guidelines + react-best-practices (Vercel)'; $failed += 'vercel-labs/agent-skills' }
+      $skills = @('web-design-guidelines', 'vercel-react-best-practices')
+      & npx -y skills add vercel-labs/agent-skills -g -a claude-code -s $skills -y *> $null
+      # 'skills' reports success even when a name does not exist: check the files
+      $claudeDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }
+      foreach ($s in $skills) {
+        if (Test-Path (Join-Path $claudeDir "skills\$s\SKILL.md")) { Write-Ok "$s (Vercel)"; $ok++ }
+        else { Write-Bad "$s (Vercel)"; $failed += $s }
+      }
     } else {
       Write-Host '  (Vercel skills skipped: Node.js is not installed)'
     }
