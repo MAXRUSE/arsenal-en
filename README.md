@@ -9,7 +9,7 @@ Just installed Claude Code? Missing some tools? One command, and you have everyt
 **English** · [French version](https://github.com/max656128-star/arsenal-fr)
 
 [![MIT License](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
-[![Plugins](https://img.shields.io/badge/plugins-31-blue)](#-what-you-install)
+[![Plugins](https://img.shields.io/badge/plugins-39-blue)](#-what-you-install)
 [![Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-d97757)](https://code.claude.com/docs)
 [![Other AIs](https://img.shields.io/badge/also-Cursor%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20Gemini-555)](#-other-ais-cursor-codex-copilot-gemini)
 
@@ -35,7 +35,7 @@ curl -fsSL https://raw.githubusercontent.com/max656128-star/arsenal-en/main/inst
 
 Then **restart Claude Code**. That's it.
 
-> By default, you get the **Essentials** and **Site** packs (23 tools).
+> By default, you get the **Essentials** and **Site** packs (29 tools).
 > To get everything, see [Choosing your packs](#-choosing-your-packs).
 
 ### Or: ask Claude to do it
@@ -60,7 +60,7 @@ Install Arsenal: run the install script from https://github.com/max656128-star/a
 
 ## 📦 What you install
 
-### Essentials pack: for everyone (13)
+### Essentials pack: for everyone (17)
 
 | Tool | What it does, simply | Author |
 |---|---|---|
@@ -76,9 +76,15 @@ Install Arsenal: run the install script from https://github.com/max656128-star/a
 | [`skill-creator`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator) | Creates your own skills | Anthropic |
 | [`context7`](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/context7) | Gives Claude up-to-date library docs (no more outdated code) | Upstash |
 | [`blindage`](https://github.com/max656128-star/blindage-en) | Audits, secures and hardens your site, then writes a report | Blindage |
+| [`i-have-adhd`](https://github.com/ayghri/i-have-adhd) | Claude gives the answer first, in numbered steps, no fluff | ayghri |
+| [`ponytail`](https://github.com/DietrichGebert/ponytail) | Claude writes as little code as possible, without cutting security | Dietrich Gebert |
+| [`floorplan`](https://github.com/haydenschmitty/floorplan) | Draws a map of your app, explained in plain words | Hayden Smith |
+| [`token-optimizer`](https://github.com/alexgreensh/token-optimizer) | Saves tokens and shows a status band: quality, context, cache, limits | Alex Greenshpun |
 | [`arsenal`](skills/arsenal/SKILL.md) | The conductor: picks the right tool at each step | Arsenal |
 
-### Site pack: for making beautiful websites (10)
+> `token-optimizer` needs **Python 3**. Its license allows **personal and noncommercial** use, and small businesses (fewer than 5 people and under $20,000 a month): [terms](https://github.com/alexgreensh/token-optimizer/blob/main/LICENSE-SMALL-BUSINESS.md). To remove it: `claude plugin uninstall token-optimizer@alexgreensh-token-optimizer`.
+
+### Site pack: for making beautiful websites (12)
 
 | Tool | What it does, simply | Author |
 |---|---|---|
@@ -86,6 +92,8 @@ Install Arsenal: run the install script from https://github.com/max656128-star/a
 | [`taste-skill`](https://github.com/Leonxlnx/taste-skill) | Adds "taste": art direction, layout, typography | Leonxlnx |
 | [`impeccable`](https://github.com/pbakaus/impeccable) | Critiques and polishes an existing interface, detail by detail | pbakaus |
 | [`emil`](https://github.com/emilkowalski/skills) | Smooth, pleasant animations, in the right places | Emil Kowalski |
+| [`astryx`](https://github.com/meta/astryx) | Builds React interfaces with Meta's design system | Meta |
+| [`brag`](https://github.com/latent-spaces/brag) | Turns your project into a launch video, with music | latent-spaces |
 | [`web-design-guidelines`](https://github.com/vercel-labs/agent-skills) | Checks accessibility, UX and performance before going live | Vercel |
 | [`react-best-practices`](https://github.com/vercel-labs/agent-skills) | React / Next.js best practices for a fast site | Vercel |
 | [`playwright`](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/playwright) | Claude opens your site in a real browser and tests it | Microsoft |
@@ -94,8 +102,10 @@ Install Arsenal: run the install script from https://github.com/max656128-star/a
 | [`stripe`](https://github.com/stripe/ai) | Adds Stripe payments properly | Stripe |
 
 > `web-design-guidelines` and `react-best-practices` need **Node.js** ([nodejs.org](https://nodejs.org)). Without Node.js, they are simply skipped.
+>
+> `astryx` needs **Node.js** and a **React** project. `brag` needs **Node.js 22** or newer.
 
-### Pro pack: to go further (5)
+### Pro pack: to go further (7)
 
 | Tool | What it does, simply | Author |
 |---|---|---|
@@ -104,6 +114,12 @@ Install Arsenal: run the install script from https://github.com/max656128-star/a
 | [`mattpocock-skills`](https://github.com/mattpocock/skills) | Engineering methods: questions before coding, TDD, modeling | Matt Pocock |
 | [`claude-security`](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security) | In-depth security audit by a team of agents | Anthropic |
 | [`document-skills`](https://github.com/anthropics/skills) | Creates and edits Word, PDF, PowerPoint and Excel files | Anthropic |
+| [`claude-mem`](https://github.com/thedotmack/claude-mem) | Claude remembers what you did together, from one session to the next | thedotmack |
+| [`rea-video`](https://github.com/JuneYaooo/rea-video) | Breaks down a video shot by shot and explains how to remake it | JuneYaooo |
+
+> **Good to know about `claude-mem`**: it runs in the background, keeps a summary of your sessions on your computer and uses a bit of your Claude plan. It also sends anonymous statistics to its author. To turn them off: `npx claude-mem telemetry disable`.
+>
+> `rea-video` needs **Python 3.10** or newer and **ffmpeg**.
 
 ### Services pack: if you use these services (5)
 
@@ -149,6 +165,8 @@ After installing, **just talk to Claude normally**. Examples:
 - "My site looks too AI-made, make it prettier." → `impeccable`, `taste-skill`, `emil`.
 - "Secure my site." → `blindage`.
 - "Test my site." → `playwright`.
+- "Explain how my app works." → `floorplan`.
+- "Make a launch video for my site." → `brag`.
 
 Or type `/arsenal` to see the full path.
 
@@ -156,7 +174,7 @@ Or type `/arsenal` to see the full path.
 
 ## 🤖 Other AIs (Cursor, Codex, Copilot, Gemini)
 
-Plugins are made for Claude Code. For other AIs, Arsenal installs the **skills** compatible with [`npx skills`](https://github.com/vercel-labs/skills): `frontend-design`, `web-design-guidelines`, `react-best-practices`, `design-taste-frontend`, Emil Kowalski's skills and `blindage`.
+Plugins are made for Claude Code. For other AIs, Arsenal installs the **skills** compatible with [`npx skills`](https://github.com/vercel-labs/skills): `frontend-design`, `web-design-guidelines`, `react-best-practices`, `design-taste-frontend`, Emil Kowalski's skills, `i-have-adhd`, `ponytail`, `astryx`, `brag`, `rea-video` and `blindage`.
 
 You need **Node.js** ([nodejs.org](https://nodejs.org)).
 
@@ -200,7 +218,7 @@ In Claude Code, you can also type `/plugin` to manage everything from a menu.
 
 ## 🙏 Thanks to the authors
 
-Arsenal only **picks and installs**. All the work comes from the plugin authors: Anthropic, obra, Matt Pocock, nextlevelbuilder, Leonxlnx, pbakaus, Emil Kowalski, Vercel, Upstash, Microsoft, Chrome DevTools, Cloudflare, Stripe, GitHub, Supabase, Figma and Sentry. Each plugin keeps its own license: see its repository.
+Arsenal only **picks and installs**. All the work comes from the plugin authors: Anthropic, obra, Matt Pocock, nextlevelbuilder, Leonxlnx, pbakaus, Emil Kowalski, Vercel, Upstash, Microsoft, Chrome DevTools, Cloudflare, Stripe, GitHub, Supabase, Figma, Sentry, ayghri, Dietrich Gebert, Hayden Smith, Meta, latent-spaces, thedotmack, JuneYaooo and Alex Greenshpun. Each plugin keeps its own license: see its repository.
 
 ---
 

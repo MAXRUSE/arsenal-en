@@ -17,7 +17,7 @@ Open a "Suggest a tool" issue with:
 ## Criteria to get into Arsenal
 
 - [ ] Public repository, maintained (updated in the last 6 months).
-- [ ] Clear open source license.
+- [ ] Clear license. If it has limits (noncommercial use, for example), they are written in the README.
 - [ ] Official install command that works.
 - [ ] Useful to many people, not to a rare case.
 - [ ] Does not duplicate a tool already included.

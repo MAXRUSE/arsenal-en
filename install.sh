@@ -28,11 +28,17 @@ essentials|claude-code-setup@claude-plugins-official|anthropics/claude-plugins-o
 essentials|skill-creator@claude-plugins-official|anthropics/claude-plugins-official
 essentials|context7@claude-plugins-official|anthropics/claude-plugins-official
 essentials|blindage@blindage-en|${BLINDAGE_REPO}
+essentials|i-have-adhd@i-have-adhd|ayghri/i-have-adhd
+essentials|ponytail@ponytail|DietrichGebert/ponytail
+essentials|floorplan@floorplan|haydenschmitty/floorplan
+essentials|token-optimizer@alexgreensh-token-optimizer|alexgreensh/token-optimizer
 essentials|arsenal@arsenal-en|${ARSENAL_REPO}
 site|ui-ux-pro-max@ui-ux-pro-max-skill|nextlevelbuilder/ui-ux-pro-max-skill
 site|taste-skill@taste-skill|Leonxlnx/taste-skill
 site|impeccable@impeccable|pbakaus/impeccable
 site|emil@emilkowalski|emilkowalski/skills
+site|astryx@astryx|meta/astryx
+site|brag@brag|latent-spaces/brag
 site|playwright@claude-plugins-official|anthropics/claude-plugins-official
 site|chrome-devtools-mcp@claude-plugins-official|anthropics/claude-plugins-official
 site|cloudflare@claude-plugins-official|anthropics/claude-plugins-official
@@ -42,6 +48,8 @@ pro|hookify@claude-plugins-official|anthropics/claude-plugins-official
 pro|mattpocock-skills@claude-plugins-official|anthropics/claude-plugins-official
 pro|claude-security@claude-plugins-official|anthropics/claude-plugins-official
 pro|document-skills@anthropic-agent-skills|anthropics/skills
+pro|claude-mem@thedotmack|thedotmack/claude-mem
+pro|rea-video@rea-video|JuneYaooo/rea-video
 services|github@claude-plugins-official|anthropics/claude-plugins-official
 services|supabase@claude-plugins-official|anthropics/claude-plugins-official
 services|vercel@claude-plugins-official|anthropics/claude-plugins-official
@@ -56,6 +64,11 @@ anthropics/skills|frontend-design
 vercel-labs/agent-skills|web-design-guidelines react-best-practices
 Leonxlnx/taste-skill|design-taste-frontend
 emilkowalski/skills|*
+ayghri/i-have-adhd|i-have-adhd
+DietrichGebert/ponytail|ponytail
+meta/astryx|astryx
+latent-spaces/brag|brag
+JuneYaooo/rea-video|rea-video
 ${BLINDAGE_REPO}|blindage
 "
 

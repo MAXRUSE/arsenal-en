@@ -31,6 +31,7 @@ You have access to a toolbox installed with Arsenal. Your job: **use the right t
 | 11. Payments | Integrate Stripe properly | `stripe` |
 | 12. Going live | Deploy on Cloudflare (free) | `cloudflare` |
 | 13. Saving | Commit, push, pull request | `commit-commands` |
+| 14. Launch | Make a video presenting the site | `brag` |
 
 Adapt the path: if the user already has a site, start at step 5.
 
@@ -46,6 +47,13 @@ Adapt the path: if the user already has a site, start at step 5.
 | A very thorough security audit | `claude-security` |
 | To create a Word, PDF, PowerPoint or Excel file | `document-skills` |
 | To work cleanly in TypeScript, with TDD | `mattpocock-skills` |
+| Short replies, answer first, step by step | `i-have-adhd` |
+| Less code, kept simpler | `ponytail` |
+| To understand how their app works | `floorplan` |
+| A React interface (dashboard, app) with ready-made components | `astryx` (for a showcase site, prefer `frontend-design`) |
+| To save tokens and see context quality | `token-optimizer` |
+| Claude to remember past sessions | `claude-mem` |
+| To understand and remake a video | `rea-video` |
 
 ## Installing what is missing
 
@@ -60,6 +68,14 @@ In Claude Code:
 | `impeccable` | `/plugin marketplace add pbakaus/impeccable` then `/plugin install impeccable@impeccable` |
 | `emil` | `/plugin marketplace add emilkowalski/skills` then `/plugin install emil@emilkowalski` |
 | `document-skills` | `/plugin marketplace add anthropics/skills` then `/plugin install document-skills@anthropic-agent-skills` |
+| `i-have-adhd` | `/plugin marketplace add ayghri/i-have-adhd` then `/plugin install i-have-adhd@i-have-adhd` |
+| `ponytail` | `/plugin marketplace add DietrichGebert/ponytail` then `/plugin install ponytail@ponytail` |
+| `floorplan` | `/plugin marketplace add haydenschmitty/floorplan` then `/plugin install floorplan@floorplan` |
+| `token-optimizer` | `/plugin marketplace add alexgreensh/token-optimizer` then `/plugin install token-optimizer@alexgreensh-token-optimizer` |
+| `astryx` | `/plugin marketplace add meta/astryx` then `/plugin install astryx@astryx` |
+| `brag` | `/plugin marketplace add latent-spaces/brag` then `/plugin install brag@brag` |
+| `claude-mem` | `/plugin marketplace add thedotmack/claude-mem` then `/plugin install claude-mem@thedotmack` |
+| `rea-video` | `/plugin marketplace add JuneYaooo/rea-video` then `/plugin install rea-video@rea-video` |
 | `web-design-guidelines` | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code` (in a terminal) |
 
 Install everything at once: see https://github.com/max656128-star/arsenal-en
